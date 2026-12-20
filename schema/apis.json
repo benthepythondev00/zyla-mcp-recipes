@@ -1,0 +1,443 @@
+{
+  "captured_at": "2026-12-20",
+  "provider": "benthepythondev",
+  "mcp_endpoint": "https://mcp.zylalabs.com/mcp",
+  "zyla_mcp_docs": "https://zylalabs.com/docs/mcp",
+  "zyla_catalogue_owned": "https://listingrail.com/zyla/README.md",
+  "apis": [
+    {
+      "recipe": "visa-tech-jobs",
+      "product_key": "relocate-me-jobs-scraper",
+      "name": "Relocate Me Visa Tech Jobs Search API",
+      "category": "Search & Discovery",
+      "zyla_listing_id": 15880,
+      "zyla_listing_url": "https://zylalabs.com/api-marketplace/search+%26+discovery/relocate+me+visa+tech+jobs+search+api/15880",
+      "price_per_call_usd": 0.060837,
+      "billing": "Pay-per-successful-request: $0.060837 USD is billed for each 2xx response from this API. Failed calls are free.",
+      "avg_response_time_ms": 4006,
+      "trial_days": 8,
+      "endpoints": [
+        {
+          "endpoint_id": 46674,
+          "name": "Search Visa Tech Jobs",
+          "method": "GET",
+          "url": "https://zylalabs.com/api/15880/relocate-me-visa-tech-jobs-search-api/46674/search-visa-tech-jobs",
+          "description": "Searches live tech job listings with relocation support and visa sponsorship by keyword or search URLs, returning structured JSON with company, location, remote scope, eligible regions with the evidence sentence, hybrid and partner-ad flags, and a direct apply link.",
+          "params": [
+            {
+              "key": "keyword",
+              "type": "string",
+              "required": false,
+              "description": "Keyword or tech stack to search for, such as python, react or devops; used when searchUrls is empty.",
+              "example": "python"
+            },
+            {
+              "key": "searchUrls",
+              "type": "string",
+              "required": false,
+              "description": "JSON array of up to 20 Relocate.me search page URLs to filter by country or role, for example [\"https://relocate.me/search?query=python\"].",
+              "example": "[\"https://relocate.me/search?query=python\"]"
+            },
+            {
+              "key": "maxResults",
+              "type": "number",
+              "required": false,
+              "description": "Maximum number of job listings returned per call, from 1 to 20. One call answers at most 20 rows across every search URL.",
+              "example": "2"
+            }
+          ]
+        }
+      ],
+      "monthly_plans": [
+        {
+          "name": "Free",
+          "price_usd": 0.0,
+          "requests_per_month": 100,
+          "rate_limit_per_minute": 60
+        },
+        {
+          "name": "Basic",
+          "price_usd": 24.99,
+          "requests_per_month": 1068,
+          "rate_limit_per_minute": 60
+        },
+        {
+          "name": "Pro",
+          "price_usd": 49.99,
+          "requests_per_month": 2137,
+          "rate_limit_per_minute": 60
+        },
+        {
+          "name": "ProPlus",
+          "price_usd": 99.99,
+          "requests_per_month": 4274,
+          "rate_limit_per_minute": 120
+        },
+        {
+          "name": "Premium",
+          "price_usd": 199.99,
+          "requests_per_month": 20000,
+          "rate_limit_per_minute": 120
+        },
+        {
+          "name": "Elite",
+          "price_usd": 499.99,
+          "requests_per_month": 100000,
+          "rate_limit_per_minute": 240
+        },
+        {
+          "name": "Ultimate",
+          "price_usd": 999.99,
+          "requests_per_month": 300000,
+          "rate_limit_per_minute": 240
+        }
+      ],
+      "openapi_file": "openapi/relocate-me-jobs-scraper.json",
+      "example_file": "examples/visa-tech-jobs.json",
+      "recipe_file": "recipes/visa-tech-jobs.md"
+    },
+    {
+      "recipe": "threads-user-history",
+      "product_key": "threads-user-posts-scraper",
+      "name": "Threads User Posts History API",
+      "category": "Social Media & Networking",
+      "zyla_listing_id": 15529,
+      "zyla_listing_url": "https://zylalabs.com/api-marketplace/social+media+%26+networking/threads+user+posts+history+api/15529",
+      "price_per_call_usd": 0.03436,
+      "billing": "Pay-per-successful-request: $0.03436 USD is billed for each 2xx response from this API. Failed calls are free.",
+      "avg_response_time_ms": 5736,
+      "trial_days": 8,
+      "endpoints": [
+        {
+          "endpoint_id": 46502,
+          "name": "Get Threads User Posts",
+          "method": "GET",
+          "url": "https://zylalabs.com/api/15529/threads-user-posts-history-api/46502/get-threads-user-posts",
+          "description": "Returns the public posts, replies or reposts of one Meta Threads account as a JSON array, newest first, with text, engagement counts, UTC timestamps, links and media URLs. Up to 20 rows per call, with optional UTC date limits.",
+          "params": [
+            {
+              "key": "mode",
+              "type": "string",
+              "required": false,
+              "description": "Tab to read: posts (default), replies the account wrote, or reposts.",
+              "example": "posts"
+            },
+            {
+              "key": "maxResults",
+              "type": "number",
+              "required": false,
+              "description": "Rows returned in this call, from 1 to 20, newest first. The default is 20.",
+              "example": "3"
+            },
+            {
+              "key": "postedAfter",
+              "type": "date",
+              "required": false,
+              "description": "Keep rows published on or after this UTC day (YYYY-MM-DD). Leave empty for no lower limit.",
+              "example": null
+            },
+            {
+              "key": "postedBefore",
+              "type": "date",
+              "required": false,
+              "description": "Keep rows published on or before this UTC day (YYYY-MM-DD). Leave empty for no upper limit.",
+              "example": null
+            },
+            {
+              "key": "usernames",
+              "type": "string",
+              "required": true,
+              "description": "Threads username or profile slug to read, for example natgeo. One account per call.",
+              "example": "natgeo"
+            }
+          ]
+        }
+      ],
+      "monthly_plans": [
+        {
+          "name": "Basic",
+          "price_usd": 24.99,
+          "requests_per_month": 1891,
+          "rate_limit_per_minute": 60
+        },
+        {
+          "name": "Pro",
+          "price_usd": 49.99,
+          "requests_per_month": 3783,
+          "rate_limit_per_minute": 60
+        },
+        {
+          "name": "ProPlus",
+          "price_usd": 99.99,
+          "requests_per_month": 7568,
+          "rate_limit_per_minute": 120
+        }
+      ],
+      "openapi_file": "openapi/threads-user-posts-scraper.json",
+      "example_file": "examples/threads-user-history.json",
+      "recipe_file": "recipes/threads-user-history.md"
+    },
+    {
+      "recipe": "cars-com-deals",
+      "product_key": "cars-com-scraper",
+      "name": "Cars Com Used Vehicle Listings and Deals API",
+      "category": "Automotive & Vehicle Data",
+      "zyla_listing_id": 15816,
+      "zyla_listing_url": "https://zylalabs.com/api-marketplace/automotive+%26+vehicle+data/cars+com+used+vehicle+listings+and+deals+api/15816",
+      "price_per_call_usd": 0.026871,
+      "billing": "Pay-per-successful-request: $0.026871 USD is billed for each 2xx response from this API. Failed calls are free.",
+      "avg_response_time_ms": 5630,
+      "trial_days": 8,
+      "endpoints": [
+        {
+          "endpoint_id": 45766,
+          "name": "Search Cars Com Vehicle Listings",
+          "method": "GET",
+          "url": "https://zylalabs.com/api/15816/cars-com-used-vehicle-listings-and-deals-api/45766/search-cars-com-vehicle-listings",
+          "description": "Searches live Cars.com new, used and certified listings by ZIP code, radius, make, model, year, price, mileage and deal rating, and returns up to 20 normalized vehicle rows per call with price, price history (original list price, price drop, days on market), specs, VIN, CARFAX flags, dealer contact, photos and a 0-100 flip score.",
+          "params": [
+            {
+              "key": "dealRating",
+              "type": "string",
+              "required": false,
+              "description": "Keep only these Cars.com deal ratings, comma separated: great_deal, good_deal, fair_deal, high_price (up to 10).",
+              "example": "great_deal,good_deal"
+            },
+            {
+              "key": "includeFlipScore",
+              "type": "string",
+              "required": false,
+              "description": "true or false: include the 0-100 flip score that ranks resale opportunity.",
+              "example": "true"
+            },
+            {
+              "key": "includeDealerInfo",
+              "type": "string",
+              "required": false,
+              "description": "true or false: include the dealer name, rating, review count, phone and location.",
+              "example": "true"
+            },
+            {
+              "key": "includePhotos",
+              "type": "string",
+              "required": false,
+              "description": "true or false: include up to 15 photo URLs for each listing.",
+              "example": "false"
+            },
+            {
+              "key": "maxListings",
+              "type": "number",
+              "required": false,
+              "description": "Number of vehicle listings to return per call, from 1 to 20.",
+              "example": "20"
+            },
+            {
+              "key": "zipCode",
+              "type": "string",
+              "required": false,
+              "description": "Five-digit US ZIP code used as the center of the search area.",
+              "example": "90210"
+            },
+            {
+              "key": "maxMileage",
+              "type": "number",
+              "required": false,
+              "description": "Maximum odometer reading in miles, from 0 to 300000.",
+              "example": "60000"
+            },
+            {
+              "key": "maxPrice",
+              "type": "number",
+              "required": false,
+              "description": "Maximum listing price in US dollars, from 0 to 10000000.",
+              "example": "45000"
+            },
+            {
+              "key": "minPrice",
+              "type": "number",
+              "required": false,
+              "description": "Minimum listing price in US dollars, from 0 to 10000000.",
+              "example": "15000"
+            },
+            {
+              "key": "maxYear",
+              "type": "number",
+              "required": false,
+              "description": "Newest model year to include, from 1990 to 2026.",
+              "example": "2026"
+            },
+            {
+              "key": "minYear",
+              "type": "number",
+              "required": false,
+              "description": "Oldest model year to include, from 1990 to 2026.",
+              "example": "2019"
+            },
+            {
+              "key": "model",
+              "type": "string",
+              "required": false,
+              "description": "Optional model slug for the make, such as x5, camry or f-150.",
+              "example": "x5"
+            },
+            {
+              "key": "make",
+              "type": "string",
+              "required": false,
+              "description": "Vehicle make slug such as bmw, toyota or ford; leave empty for every make.",
+              "example": "bmw"
+            },
+            {
+              "key": "stockType",
+              "type": "string",
+              "required": false,
+              "description": "Stock type to search: all, new, used or cpo for certified pre-owned.",
+              "example": "used"
+            },
+            {
+              "key": "searchRadius",
+              "type": "number",
+              "required": false,
+              "description": "Search radius around the ZIP code in miles, from 10 to 500.",
+              "example": "50"
+            }
+          ]
+        },
+        {
+          "endpoint_id": 45767,
+          "name": "Get Cars Com Listings by URL",
+          "method": "GET",
+          "url": "https://zylalabs.com/api/15816/cars-com-used-vehicle-listings-and-deals-api/45767/get-cars-com-listings-by-url",
+          "description": "Returns the listings behind up to 20 Cars.com links pasted from a browser: vehicle detail pages and filtered search pages. Each call answers with the same normalized rows as the search endpoint, including price history, CARFAX flags, dealer contact and the 0-100 flip score.",
+          "params": [
+            {
+              "key": "includeFlipScore",
+              "type": "string",
+              "required": false,
+              "description": "true or false: include the 0-100 flip score that ranks resale opportunity.",
+              "example": "true"
+            },
+            {
+              "key": "includeDealerInfo",
+              "type": "string",
+              "required": false,
+              "description": "true or false: include the dealer name, rating, review count, phone and location.",
+              "example": "true"
+            },
+            {
+              "key": "includePhotos",
+              "type": "string",
+              "required": false,
+              "description": "true or false: include up to 15 photo URLs for each listing.",
+              "example": "false"
+            },
+            {
+              "key": "maxListings",
+              "type": "number",
+              "required": false,
+              "description": "Number of vehicle listings to return per call, from 1 to 20.",
+              "example": "20"
+            },
+            {
+              "key": "listingUrls",
+              "type": "string",
+              "required": true,
+              "description": "One to 20 Cars.com links separated by commas: vehicle detail pages (/vehicledetail/...) or filtered search pages (/shopping/results/?...).",
+              "example": "https://www.cars.com/vehicledetail/6c2abac3-2257-43a5-937d-503a7a2e461b/"
+            }
+          ]
+        }
+      ],
+      "monthly_plans": [
+        {
+          "name": "Basic",
+          "price_usd": 24.99,
+          "requests_per_month": 2418,
+          "rate_limit_per_minute": 60
+        },
+        {
+          "name": "Pro",
+          "price_usd": 49.99,
+          "requests_per_month": 4838,
+          "rate_limit_per_minute": 60
+        },
+        {
+          "name": "ProPlus",
+          "price_usd": 99.99,
+          "requests_per_month": 9677,
+          "rate_limit_per_minute": 120
+        }
+      ],
+      "openapi_file": "openapi/cars-com-scraper.json",
+      "example_file": "examples/cars-com-deals.json",
+      "recipe_file": "recipes/cars-com-deals.md"
+    },
+    {
+      "recipe": "tiktok-trending",
+      "product_key": "tiktok-trending-videos-scraper",
+      "name": "TikTok Trending Videos Feed API",
+      "category": "Social Media & Networking",
+      "zyla_listing_id": 15737,
+      "zyla_listing_url": "https://zylalabs.com/api-marketplace/social+media+%26+networking/tiktok+trending+videos+feed+api/15737",
+      "price_per_call_usd": 0.030419,
+      "billing": "Pay-per-successful-request: $0.030419 USD is billed for each 2xx response from this API. Failed calls are free.",
+      "avg_response_time_ms": null,
+      "trial_days": 7,
+      "endpoints": [
+        {
+          "endpoint_id": 45721,
+          "name": "Get Trending Videos by Country",
+          "method": "GET",
+          "url": "https://zylalabs.com/api/15737/tiktok-trending-videos-feed-api/45721/get-trending-videos-by-country",
+          "description": "Returns a JSON array of trending TikTok Explore videos for one or more countries and categories. Each object carries rank, video id, direct video link, caption, publish time, language, duration, cover image, exact views, likes, comments, shares and saves, engagement rate, hashtags, sound metadata and creator follower counts. Up to 50 videos per call across the requested feeds; invalid input answers 400, an empty feed 404 and an upstream failure 502 or 504, none billed.",
+          "params": [
+            {
+              "key": "country",
+              "type": "string",
+              "required": true,
+              "description": "Two-letter ISO 3166-1 country code, for example US, GB, DE, JP or BR. Up to 5 countries per call, separated by commas; each feed is read through an address in that country.",
+              "example": "US"
+            },
+            {
+              "key": "category",
+              "type": "string",
+              "required": false,
+              "description": "TikTok Explore category, for example All, Comedy, Sports, Food or Technology. Up to 5 per call, separated by commas. Empty means All.",
+              "example": "All"
+            },
+            {
+              "key": "maxVideos",
+              "type": "number",
+              "required": false,
+              "description": "Videos returned by this call, from 1 to 50 across all requested feeds. One call counts as one request against your plan whatever the number.",
+              "example": "20"
+            }
+          ]
+        }
+      ],
+      "monthly_plans": [
+        {
+          "name": "Basic",
+          "price_usd": 24.99,
+          "requests_per_month": 2136,
+          "rate_limit_per_minute": 60
+        },
+        {
+          "name": "Pro",
+          "price_usd": 49.99,
+          "requests_per_month": 4274,
+          "rate_limit_per_minute": 60
+        },
+        {
+          "name": "ProPlus",
+          "price_usd": 99.99,
+          "requests_per_month": 8549,
+          "rate_limit_per_minute": 120
+        }
+      ],
+      "openapi_file": "openapi/tiktok-trending-videos-scraper.json",
+      "example_file": "examples/tiktok-trending.json",
+      "recipe_file": "recipes/tiktok-trending.md"
+    }
+  ]
+}

@@ -1,0 +1,338 @@
+{
+ "openapi": "3.1.0",
+ "info": {
+  "title": "Cars Com Used Vehicle Listings and Deals API",
+  "description": "Returns live new, used and certified Cars.com listings as JSON: price, original list price, price drop, days on market, mileage, year, make, model, VIN, CARFAX one-owner and accident flags, dealer name and phone, photos and a 0-100 flip score. Search by ZIP code, radius, make, model, year, price, mileage and deal rating, or paste exact listing and filtered search links. Up to 20 listings per call.\n\nSold on Zyla API Hub: https://zylalabs.com/api-marketplace/automotive+%26+vehicle+data/cars+com+used+vehicle+listings+and+deals+api/15816 (plans and API key). Call it through the Zyla API Hub gateway with your Zyla API key in the Authorization header.",
+  "version": "1.0",
+  "x-zyla": {
+   "listingId": 15816,
+   "productKey": "cars-com-scraper",
+   "listingUrl": "https://zylalabs.com/api-marketplace/automotive+%26+vehicle+data/cars+com+used+vehicle+listings+and+deals+api/15816",
+   "category": "Automotive & Vehicle Data",
+   "pricePerCallUsd": 0.026871,
+   "billing": "Pay-per-successful-request: $0.026871 USD is billed for each 2xx response from this API. Failed calls are free.",
+   "avgResponseTimeMs": 5630,
+   "trial": true,
+   "trialDays": 8,
+   "plans": [
+    {
+     "name": "Basic",
+     "interval": "Monthly",
+     "priceUsd": 24.99,
+     "maxRequests": 2418,
+     "rateLimitPerMinute": 60
+    },
+    {
+     "name": "Pro",
+     "interval": "Monthly",
+     "priceUsd": 49.99,
+     "maxRequests": 4838,
+     "rateLimitPerMinute": 60
+    },
+    {
+     "name": "ProPlus",
+     "interval": "Monthly",
+     "priceUsd": 99.99,
+     "maxRequests": 9677,
+     "rateLimitPerMinute": 120
+    }
+   ],
+   "faqs": [
+    {
+     "question": "What does one Cars.com vehicle listings API call return?",
+     "answer": "A JSON array with one object per listing: title, year, make, model and trim, price, original list price, price drop, days on market, price direction, the full price history, mileage, VIN, stock number, colors, transmission, drivetrain, engine, fuel type, MPG, deal rating, price versus market, CARFAX one-owner, no-accident and clean-title flags, dealer details, photos and a 0-100 flip score."
+    },
+    {
+     "question": "How many listings can one call return?",
+     "answer": "Up to 20 listings per call on both endpoints. Each call counts as one request against the monthly plan, so ask for 20 when you need volume."
+    },
+    {
+     "question": "How do I search Cars.com by ZIP code and filters?",
+     "answer": "Send zipCode with searchRadius from 10 to 500 miles, stockType, make, model, minYear, maxYear, minPrice, maxPrice, maxMileage and dealRating. The filters combine into one live Cars.com search, and a search with no matches answers 404 without charging the call."
+    },
+    {
+     "question": "Can I look up exact listings or a search I made in my browser?",
+     "answer": "Yes. Paste up to 20 Cars.com links into listingUrls on the lookup endpoint, separated by commas: vehicle detail pages and filtered search pages both work."
+    },
+    {
+     "question": "What does the price history show?",
+     "answer": "original_list_price is what the car was first advertised at, price_drop_amount is how far the price has moved since, days_on_market is how long it has been listed, price_direction is Cars.com's own up or down signal, and price_history is the full dated trail."
+    },
+    {
+     "question": "How fresh is the data and how is the API priced?",
+     "answer": "Live: every call reads Cars.com at request time and each row carries scraped_at with the UTC timestamp. Zyla's Basic, Pro and Pro Plus monthly plans include a free trial; invalid or empty calls are not charged by the origin."
+    },
+    {
+     "question": "What happens on invalid input or an empty result?",
+     "answer": "Invalid input answers 400 with the field to fix and is not charged. A search or URL set with no listing answers 404 and is not charged. Cars.com or network failures answer 502 or 504, also free."
+    }
+   ]
+  }
+ },
+ "externalDocs": {
+  "description": "Zyla API Hub listing",
+  "url": "https://zylalabs.com/api-marketplace/automotive+%26+vehicle+data/cars+com+used+vehicle+listings+and+deals+api/15816"
+ },
+ "servers": [
+  {
+   "url": "https://zylalabs.com/api/15816/cars-com-used-vehicle-listings-and-deals-api"
+  }
+ ],
+ "paths": {
+  "/45766/search-cars-com-vehicle-listings": {
+   "get": {
+    "operationId": "search-cars-com-vehicle-listings-45766",
+    "summary": "Search Cars Com Vehicle Listings",
+    "description": "Searches live Cars.com new, used and certified listings by ZIP code, radius, make, model, year, price, mileage and deal rating, and returns up to 20 normalized vehicle rows per call with price, price history (original list price, price drop, days on market), specs, VIN, CARFAX flags, dealer contact, photos and a 0-100 flip score.",
+    "responses": {
+     "200": {
+      "description": "Successful JSON response from the Zyla API Hub endpoint."
+     },
+     "400": {
+      "description": "Invalid request parameters."
+     },
+     "401": {
+      "description": "Missing or invalid Zyla API Hub API key."
+     }
+    },
+    "parameters": [
+     {
+      "name": "dealRating",
+      "in": "query",
+      "required": false,
+      "description": "Keep only these Cars.com deal ratings, comma separated: great_deal, good_deal, fair_deal, high_price (up to 10).",
+      "schema": {
+       "type": "string",
+       "example": "great_deal,good_deal"
+      }
+     },
+     {
+      "name": "includeFlipScore",
+      "in": "query",
+      "required": false,
+      "description": "true or false: include the 0-100 flip score that ranks resale opportunity.",
+      "schema": {
+       "type": "string",
+       "example": "true"
+      }
+     },
+     {
+      "name": "includeDealerInfo",
+      "in": "query",
+      "required": false,
+      "description": "true or false: include the dealer name, rating, review count, phone and location.",
+      "schema": {
+       "type": "string",
+       "example": "true"
+      }
+     },
+     {
+      "name": "includePhotos",
+      "in": "query",
+      "required": false,
+      "description": "true or false: include up to 15 photo URLs for each listing.",
+      "schema": {
+       "type": "string",
+       "example": "false"
+      }
+     },
+     {
+      "name": "maxListings",
+      "in": "query",
+      "required": false,
+      "description": "Number of vehicle listings to return per call, from 1 to 20.",
+      "schema": {
+       "type": "number",
+       "example": "20"
+      }
+     },
+     {
+      "name": "zipCode",
+      "in": "query",
+      "required": false,
+      "description": "Five-digit US ZIP code used as the center of the search area.",
+      "schema": {
+       "type": "string",
+       "example": "90210"
+      }
+     },
+     {
+      "name": "maxMileage",
+      "in": "query",
+      "required": false,
+      "description": "Maximum odometer reading in miles, from 0 to 300000.",
+      "schema": {
+       "type": "number",
+       "example": "60000"
+      }
+     },
+     {
+      "name": "maxPrice",
+      "in": "query",
+      "required": false,
+      "description": "Maximum listing price in US dollars, from 0 to 10000000.",
+      "schema": {
+       "type": "number",
+       "example": "45000"
+      }
+     },
+     {
+      "name": "minPrice",
+      "in": "query",
+      "required": false,
+      "description": "Minimum listing price in US dollars, from 0 to 10000000.",
+      "schema": {
+       "type": "number",
+       "example": "15000"
+      }
+     },
+     {
+      "name": "maxYear",
+      "in": "query",
+      "required": false,
+      "description": "Newest model year to include, from 1990 to 2026.",
+      "schema": {
+       "type": "number",
+       "example": "2026"
+      }
+     },
+     {
+      "name": "minYear",
+      "in": "query",
+      "required": false,
+      "description": "Oldest model year to include, from 1990 to 2026.",
+      "schema": {
+       "type": "number",
+       "example": "2019"
+      }
+     },
+     {
+      "name": "model",
+      "in": "query",
+      "required": false,
+      "description": "Optional model slug for the make, such as x5, camry or f-150.",
+      "schema": {
+       "type": "string",
+       "example": "x5"
+      }
+     },
+     {
+      "name": "make",
+      "in": "query",
+      "required": false,
+      "description": "Vehicle make slug such as bmw, toyota or ford; leave empty for every make.",
+      "schema": {
+       "type": "string",
+       "example": "bmw"
+      }
+     },
+     {
+      "name": "stockType",
+      "in": "query",
+      "required": false,
+      "description": "Stock type to search: all, new, used or cpo for certified pre-owned.",
+      "schema": {
+       "type": "string",
+       "example": "used"
+      }
+     },
+     {
+      "name": "searchRadius",
+      "in": "query",
+      "required": false,
+      "description": "Search radius around the ZIP code in miles, from 10 to 500.",
+      "schema": {
+       "type": "number",
+       "example": "50"
+      }
+     }
+    ]
+   }
+  },
+  "/45767/get-cars-com-listings-by-url": {
+   "get": {
+    "operationId": "get-cars-com-listings-by-url-45767",
+    "summary": "Get Cars Com Listings by URL",
+    "description": "Returns the listings behind up to 20 Cars.com links pasted from a browser: vehicle detail pages and filtered search pages. Each call answers with the same normalized rows as the search endpoint, including price history, CARFAX flags, dealer contact and the 0-100 flip score.",
+    "responses": {
+     "200": {
+      "description": "Successful JSON response from the Zyla API Hub endpoint."
+     },
+     "400": {
+      "description": "Invalid request parameters."
+     },
+     "401": {
+      "description": "Missing or invalid Zyla API Hub API key."
+     }
+    },
+    "parameters": [
+     {
+      "name": "includeFlipScore",
+      "in": "query",
+      "required": false,
+      "description": "true or false: include the 0-100 flip score that ranks resale opportunity.",
+      "schema": {
+       "type": "string",
+       "example": "true"
+      }
+     },
+     {
+      "name": "includeDealerInfo",
+      "in": "query",
+      "required": false,
+      "description": "true or false: include the dealer name, rating, review count, phone and location.",
+      "schema": {
+       "type": "string",
+       "example": "true"
+      }
+     },
+     {
+      "name": "includePhotos",
+      "in": "query",
+      "required": false,
+      "description": "true or false: include up to 15 photo URLs for each listing.",
+      "schema": {
+       "type": "string",
+       "example": "false"
+      }
+     },
+     {
+      "name": "maxListings",
+      "in": "query",
+      "required": false,
+      "description": "Number of vehicle listings to return per call, from 1 to 20.",
+      "schema": {
+       "type": "number",
+       "example": "20"
+      }
+     },
+     {
+      "name": "listingUrls",
+      "in": "query",
+      "required": true,
+      "description": "One to 20 Cars.com links separated by commas: vehicle detail pages (/vehicledetail/...) or filtered search pages (/shopping/results/?...).",
+      "schema": {
+       "type": "string",
+       "example": "https://www.cars.com/vehicledetail/6c2abac3-2257-43a5-937d-503a7a2e461b/"
+      }
+     }
+    ]
+   }
+  }
+ },
+ "components": {
+  "securitySchemes": {
+   "zylaApiKey": {
+    "type": "apiKey",
+    "in": "header",
+    "name": "Authorization",
+    "description": "Your Zyla API Hub API key, sent as: Bearer YOUR_API_KEY. Create or manage keys at https://zylalabs.com/."
+   }
+  }
+ },
+ "security": [
+  {
+   "zylaApiKey": []
+  }
+ ]
+}

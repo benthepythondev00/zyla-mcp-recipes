@@ -1,0 +1,6 @@
+{
+  "name": "zyla-mcp-recipes",
+  "private": true,
+  "type": "module",
+  "description": "TypeScript starter CLI for the four Zyla API Hub workflow recipes"
+}

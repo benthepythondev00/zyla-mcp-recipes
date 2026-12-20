@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "zyla": {
+      "url": "https://mcp.zylalabs.com/mcp",
+      "headers": {
+        "Authorization": "Bearer YOUR_ZYLA_API_KEY"
+      }
+    }
+  }
+}

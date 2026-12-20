@@ -1,0 +1,188 @@
+{
+ "openapi": "3.1.0",
+ "info": {
+  "title": "Relocate Me Visa Tech Jobs Search API",
+  "description": "Returns live tech job postings with visa sponsorship and relocation support in JSON, including job_id, title, company, country, city, location, description, direct job URL, source, remote scope, eligible locations, the eligibility evidence sentence, a hybrid flag, and a partner-ad flag. Accepts keyword, searchUrls (up to 20 URLs), and maxResults (1 to 20 rows per call). Public job postings only; no personal data.\n\nSold on Zyla API Hub: https://zylalabs.com/api-marketplace/search+%26+discovery/relocate+me+visa+tech+jobs+search+api/15880 (plans and API key). Call it through the Zyla API Hub gateway with your Zyla API key in the Authorization header.",
+  "version": "1.0",
+  "x-zyla": {
+   "listingId": 15880,
+   "productKey": "relocate-me-jobs-scraper",
+   "listingUrl": "https://zylalabs.com/api-marketplace/search+%26+discovery/relocate+me+visa+tech+jobs+search+api/15880",
+   "category": "Search & Discovery",
+   "pricePerCallUsd": 0.060837,
+   "billing": "Pay-per-successful-request: $0.060837 USD is billed for each 2xx response from this API. Failed calls are free.",
+   "avgResponseTimeMs": 4006,
+   "trial": true,
+   "trialDays": 8,
+   "plans": [
+    {
+     "name": "Free",
+     "interval": "Monthly",
+     "priceUsd": 0,
+     "maxRequests": 100,
+     "rateLimitPerMinute": 60
+    },
+    {
+     "name": "Basic",
+     "interval": "Monthly",
+     "priceUsd": 24.99,
+     "maxRequests": 1068,
+     "rateLimitPerMinute": 60
+    },
+    {
+     "name": "Pro",
+     "interval": "Monthly",
+     "priceUsd": 49.99,
+     "maxRequests": 2137,
+     "rateLimitPerMinute": 60
+    },
+    {
+     "name": "ProPlus",
+     "interval": "Monthly",
+     "priceUsd": 99.99,
+     "maxRequests": 4274,
+     "rateLimitPerMinute": 120
+    },
+    {
+     "name": "Premium",
+     "interval": "Monthly",
+     "priceUsd": 199.99,
+     "maxRequests": 20000,
+     "rateLimitPerMinute": 120
+    },
+    {
+     "name": "Elite",
+     "interval": "Monthly",
+     "priceUsd": 499.99,
+     "maxRequests": 100000,
+     "rateLimitPerMinute": 240
+    },
+    {
+     "name": "Ultimate",
+     "interval": "Monthly",
+     "priceUsd": 999.99,
+     "maxRequests": 300000,
+     "rateLimitPerMinute": 240
+    }
+   ],
+   "faqs": [
+    {
+     "question": "What fields does one API call return?",
+     "answer": "Each job object includes job_id, title, company, country, city, location, description, url, source, search, is_partner_ad, remote_scope, eligible_locations, eligibility_evidence, and is_hybrid."
+    },
+    {
+     "question": "Does this API require an account or login?",
+     "answer": "No account or cookies are needed. Send a GET request with keyword, searchUrls, or maxResults to get live relocation-supported tech jobs."
+    },
+    {
+     "question": "Does the API handle personal data?",
+     "answer": "No. It returns only public employer job postings with company names, roles, locations, and job descriptions."
+    },
+    {
+     "question": "What does the Search Visa Tech Jobs endpoint return?",
+     "answer": "It returns a JSON array of public tech job listings that indicate visa sponsorship or relocation support. Each result includes a direct job-page URL and information such as the role, employer, and location."
+    },
+    {
+     "question": "How can I search for jobs with this endpoint?",
+     "answer": "Send a GET request with a keyword, such as `python`, or provide `searchUrls` containing up to 20 search URLs. You can also use both to tailor the search."
+    },
+    {
+     "question": "How can I control the number of results returned?",
+     "answer": "Set `maxResults` from 1 to 20; one call answers at most 20 rows across every search URL. Call again with another search page for more."
+    },
+    {
+     "question": "What do `remote_scope` and `eligible_locations` indicate?",
+     "answer": "`remote_scope` describes the stated remote-work scope, while `eligible_locations` lists locations where a role may be available to candidates. Values can be unknown or empty when the listing does not provide that information."
+    },
+    {
+     "question": "How should I interpret `is_hybrid` and `eligibility_evidence`?",
+     "answer": "`is_hybrid` indicates whether a listing is marked as hybrid. `eligibility_evidence` can provide supporting information about eligibility; a `null` value means no evidence is supplied in that field."
+    },
+    {
+     "question": "What sources are identified in the job results?",
+     "answer": "Results can include a `source` field identifying the listing source, such as `Relocate.me`. Use the `url` field to open the original job page and review its details."
+    },
+    {
+     "question": "Can results include curated collections or partner advertisements?",
+     "answer": "Yes. A result may represent a curated job collection rather than a single vacancy, and `is_partner_ad` can identify partner-ad content. Check the title and description before treating a result as an individual opening."
+    }
+   ]
+  }
+ },
+ "externalDocs": {
+  "description": "Zyla API Hub listing",
+  "url": "https://zylalabs.com/api-marketplace/search+%26+discovery/relocate+me+visa+tech+jobs+search+api/15880"
+ },
+ "servers": [
+  {
+   "url": "https://zylalabs.com/api/15880/relocate-me-visa-tech-jobs-search-api"
+  }
+ ],
+ "paths": {
+  "/46674/search-visa-tech-jobs": {
+   "get": {
+    "operationId": "search-visa-tech-jobs-46674",
+    "summary": "Search Visa Tech Jobs",
+    "description": "Searches live tech job listings with relocation support and visa sponsorship by keyword or search URLs, returning structured JSON with company, location, remote scope, eligible regions with the evidence sentence, hybrid and partner-ad flags, and a direct apply link.",
+    "responses": {
+     "200": {
+      "description": "Successful JSON response from the Zyla API Hub endpoint."
+     },
+     "400": {
+      "description": "Invalid request parameters."
+     },
+     "401": {
+      "description": "Missing or invalid Zyla API Hub API key."
+     }
+    },
+    "parameters": [
+     {
+      "name": "keyword",
+      "in": "query",
+      "required": false,
+      "description": "Keyword or tech stack to search for, such as python, react or devops; used when searchUrls is empty.",
+      "schema": {
+       "type": "string",
+       "example": "python"
+      }
+     },
+     {
+      "name": "searchUrls",
+      "in": "query",
+      "required": false,
+      "description": "JSON array of up to 20 Relocate.me search page URLs to filter by country or role, for example [\"https://relocate.me/search?query=python\"].",
+      "schema": {
+       "type": "string",
+       "example": "[\"https://relocate.me/search?query=python\"]"
+      }
+     },
+     {
+      "name": "maxResults",
+      "in": "query",
+      "required": false,
+      "description": "Maximum number of job listings returned per call, from 1 to 20. One call answers at most 20 rows across every search URL.",
+      "schema": {
+       "type": "number",
+       "example": "2"
+      }
+     }
+    ]
+   }
+  }
+ },
+ "components": {
+  "securitySchemes": {
+   "zylaApiKey": {
+    "type": "apiKey",
+    "in": "header",
+    "name": "Authorization",
+    "description": "Your Zyla API Hub API key, sent as: Bearer YOUR_API_KEY. Create or manage keys at https://zylalabs.com/."
+   }
+  }
+ },
+ "security": [
+  {
+   "zylaApiKey": []
+  }
+ ]
+}

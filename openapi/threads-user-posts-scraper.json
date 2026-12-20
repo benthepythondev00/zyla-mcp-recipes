@@ -1,0 +1,178 @@
+{
+ "openapi": "3.1.0",
+ "info": {
+  "title": "Threads User Posts History API",
+  "description": "Returns the public posts, replies or reposts of one Meta Threads account as JSON, newest first: full text, attached long text, UTC publication time, likes, replies, reposts, quotes, shares, mentions, real destination links and image or video URLs. Send one username, pick the tab, ask for up to 20 rows and cut the result with UTC date limits. No login, cookies or source key needed.\n\nSold on Zyla API Hub: https://zylalabs.com/api-marketplace/social+media+%26+networking/threads+user+posts+history+api/15529 (plans and API key). Call it through the Zyla API Hub gateway with your Zyla API key in the Authorization header.",
+  "version": "1.0",
+  "x-zyla": {
+   "listingId": 15529,
+   "productKey": "threads-user-posts-scraper",
+   "listingUrl": "https://zylalabs.com/api-marketplace/social+media+%26+networking/threads+user+posts+history+api/15529",
+   "category": "Social Media & Networking",
+   "pricePerCallUsd": 0.03436,
+   "billing": "Pay-per-successful-request: $0.03436 USD is billed for each 2xx response from this API. Failed calls are free.",
+   "avgResponseTimeMs": 5736,
+   "trial": true,
+   "trialDays": 8,
+   "plans": [
+    {
+     "name": "Basic",
+     "interval": "Monthly",
+     "priceUsd": 24.99,
+     "maxRequests": 1891,
+     "rateLimitPerMinute": 60
+    },
+    {
+     "name": "Pro",
+     "interval": "Monthly",
+     "priceUsd": 49.99,
+     "maxRequests": 3783,
+     "rateLimitPerMinute": 60
+    },
+    {
+     "name": "ProPlus",
+     "interval": "Monthly",
+     "priceUsd": 99.99,
+     "maxRequests": 7568,
+     "rateLimitPerMinute": 120
+    }
+   ],
+   "faqs": [
+    {
+     "question": "What data does Threads User Posts History API return?",
+     "answer": "Each call returns a JSON array of public Meta Threads records with record_type, id, code, url, username, author_id, full_name, is_verified, text, attachment_text, posted_at in UTC, likes, replies, reposts, quotes, shares, is_reply, reply_to_author, is_pinned, is_edited, mentions, links with their real destinations, link_title, quoted_post_url, image_urls and video_urls."
+    },
+    {
+     "question": "Do I need a Threads or Instagram account or login cookies?",
+     "answer": "No. The API reads only what Meta Threads shows any logged-out visitor, so there is no account, OAuth token, cookie or key of the source site involved."
+    },
+    {
+     "question": "How far back in an account history can the API read?",
+     "answer": "Back to the account's first public record (Threads started in July 2023). One call returns up to 20 rows; call again with postedBefore set to the oldest posted_at of the previous answer to continue further back."
+    },
+    {
+     "question": "Can I read the replies an account wrote and the posts it reposted?",
+     "answer": "Yes. mode takes posts (default), replies (each row carries reply_to_author and the answered post) or reposts (each row carries the original post and the repost time)."
+    },
+    {
+     "question": "Does the API read private accounts or return personal data?",
+     "answer": "Private accounts are never read; a request for one answers HTTP 404 and is not charged. Public records contain personal data that people published themselves, such as usernames, display names and post text, so the caller is the controller of the data it collects and needs a lawful basis under GDPR or similar law."
+    },
+    {
+     "question": "Which parameters does the endpoint accept?",
+     "answer": "usernames (one public account, required), mode (posts, replies or reposts), maxResults (1 to 20 rows) and the UTC date limits postedAfter and postedBefore. All values travel in the query string."
+    },
+    {
+     "question": "How many rows does one call return and what does a plan cost?",
+     "answer": "One call returns 1 to 20 rows, newest first. Basic costs 24.99 USD a month, Pro 49.99 USD and ProPlus 99.99 USD, plus a free trial of 50 calls. One request is one call whatever the number of rows it returns."
+    },
+    {
+     "question": "How should the date limits be used?",
+     "answer": "postedAfter keeps records published on or after a UTC day, postedBefore keeps records up to a UTC day, both as YYYY-MM-DD. Reading stops when the limit is reached, so a daily job with yesterday's date reads only what is new."
+    },
+    {
+     "question": "How are replies and reposts identified in the rows?",
+     "answer": "record_type says post, reply or repost, and is_reply is true on a reply. A reply carries reply_to_author and the answered post; a repost row is the original post shown again in the account's reposts tab."
+    },
+    {
+     "question": "What happens when Meta Threads does not answer or an account is empty?",
+     "answer": "A request that Meta Threads did not answer in time, or where no record matched, answers HTTP 404 or 502 with a message and is not charged. A missing field is null or an empty array, so check a value before you read it."
+    }
+   ]
+  }
+ },
+ "externalDocs": {
+  "description": "Zyla API Hub listing",
+  "url": "https://zylalabs.com/api-marketplace/social+media+%26+networking/threads+user+posts+history+api/15529"
+ },
+ "servers": [
+  {
+   "url": "https://zylalabs.com/api/15529/threads-user-posts-history-api"
+  }
+ ],
+ "paths": {
+  "/46502/get-threads-user-posts": {
+   "get": {
+    "operationId": "get-threads-user-posts-46502",
+    "summary": "Get Threads User Posts",
+    "description": "Returns the public posts, replies or reposts of one Meta Threads account as a JSON array, newest first, with text, engagement counts, UTC timestamps, links and media URLs. Up to 20 rows per call, with optional UTC date limits.",
+    "responses": {
+     "200": {
+      "description": "Successful JSON response from the Zyla API Hub endpoint."
+     },
+     "400": {
+      "description": "Invalid request parameters."
+     },
+     "401": {
+      "description": "Missing or invalid Zyla API Hub API key."
+     }
+    },
+    "parameters": [
+     {
+      "name": "mode",
+      "in": "query",
+      "required": false,
+      "description": "Tab to read: posts (default), replies the account wrote, or reposts.",
+      "schema": {
+       "type": "string",
+       "example": "posts"
+      }
+     },
+     {
+      "name": "maxResults",
+      "in": "query",
+      "required": false,
+      "description": "Rows returned in this call, from 1 to 20, newest first. The default is 20.",
+      "schema": {
+       "type": "number",
+       "example": "3"
+      }
+     },
+     {
+      "name": "postedAfter",
+      "in": "query",
+      "required": false,
+      "description": "Keep rows published on or after this UTC day (YYYY-MM-DD). Leave empty for no lower limit.",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "postedBefore",
+      "in": "query",
+      "required": false,
+      "description": "Keep rows published on or before this UTC day (YYYY-MM-DD). Leave empty for no upper limit.",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "usernames",
+      "in": "query",
+      "required": true,
+      "description": "Threads username or profile slug to read, for example natgeo. One account per call.",
+      "schema": {
+       "type": "string",
+       "example": "natgeo"
+      }
+     }
+    ]
+   }
+  }
+ },
+ "components": {
+  "securitySchemes": {
+   "zylaApiKey": {
+    "type": "apiKey",
+    "in": "header",
+    "name": "Authorization",
+    "description": "Your Zyla API Hub API key, sent as: Bearer YOUR_API_KEY. Create or manage keys at https://zylalabs.com/."
+   }
+  }
+ },
+ "security": [
+  {
+   "zylaApiKey": []
+  }
+ ]
+}

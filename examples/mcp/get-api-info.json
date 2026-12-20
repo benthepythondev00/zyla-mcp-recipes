@@ -1,0 +1,68 @@
+{
+  "id": 15880,
+  "name": "Relocate Me Visa Tech Jobs Search API",
+  "description": "Returns live tech job postings with visa sponsorship and relocation support in JSON, including job_id, title, company, country, city, location, description, direct job URL, source, remote scope, eligible locations, the eligibility evidence sentence, a hybrid flag, and a partner-ad flag. Accepts keyword, searchUrls (up to 20 URLs), and maxResults (1 to 20 rows per call). Public job postings only; no personal data.",
+  "category": "Search & Discovery",
+  "price_per_call_usd": 0.060837,
+  "avg_response_time_ms": 4006,
+  "billing": "Pay-per-successful-request: $0.060837 USD is billed for each 2xx response from this API. Failed calls are free.",
+  "endpoints": [
+    {
+      "id": 46674,
+      "name": "Search Visa Tech Jobs",
+      "method": "GET",
+      "description": "Searches live tech job listings with relocation support and visa sponsorship by keyword or search URLs, returning structured JSON with company, location, remote scope, eligible regions with the evidence sentence, hybrid and partner-ad flags, and a direct apply link.",
+      "url": "https://zylalabs.com/api/15880/relocate-me-visa-tech-jobs-search-api/46674/search-visa-tech-jobs",
+      "parameters": [
+        {
+          "key": "keyword",
+          "type": "string",
+          "required": false,
+          "description": "Keyword or tech stack to search for, such as python, react or devops; used when searchUrls is empty.",
+          "example": "python"
+        },
+        {
+          "key": "searchUrls",
+          "type": "string",
+          "required": false,
+          "description": "JSON array of up to 20 Relocate.me search page URLs to filter by country or role, for example [\"https://relocate.me/search?query=python\"].",
+          "example": "[\"https://relocate.me/search?query=python\"]"
+        },
+        {
+          "key": "maxResults",
+          "type": "number",
+          "required": false,
+          "description": "Maximum number of job listings returned per call, from 1 to 20. One call answers at most 20 rows across every search URL.",
+          "example": "2"
+        }
+      ],
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "keyword": {
+            "type": "string",
+            "description": "Keyword or tech stack to search for, such as python, react or devops; used when searchUrls is empty.",
+            "examples": [
+              "python"
+            ]
+          },
+          "searchUrls": {
+            "type": "string",
+            "description": "JSON array of up to 20 Relocate.me search page URLs to filter by country or role, for example [\"https://relocate.me/search?query=python\"].",
+            "examples": [
+              "[\"https://relocate.me/search?query=python\"]"
+            ]
+          },
+          "maxResults": {
+            "type": "number",
+            "description": "Maximum number of job listings returned per call, from 1 to 20. One call answers at most 20 rows across every search URL.",
+            "examples": [
+              "2"
+            ]
+          }
+        },
+        "required": []
+      }
+    }
+  ]
+}

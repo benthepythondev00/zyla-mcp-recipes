@@ -1,0 +1,46 @@
+# Zyla API Hub MCP recipes and starter SDKs
+
+> Four runnable workflows for Zyla API Hub APIs published by benthepythondev: visa-sponsored tech jobs, Threads user post history, Cars.com used-vehicle deals and TikTok Explore trending videos. Call each API directly over HTTP or through the hosted MCP server at https://mcp.zylalabs.com/mcp.
+
+Repository: https://github.com/benthepythondev00/zyla-mcp-recipes
+MCP setup guide: https://zylalabs.com/docs/mcp
+Owned Zyla API catalogue: https://listingrail.com/zyla/README.md
+Verified live: 2026-12-20
+
+## Recipes
+
+- [Visa tech jobs](recipes/visa-tech-jobs.md): Relocate Me Visa Tech Jobs Search API, api_id 15880, endpoint_id 46674, $0.060837 per successful call. https://zylalabs.com/api-marketplace/search+%26+discovery/relocate+me+visa+tech+jobs+search+api/15880
+- [Threads user history](recipes/threads-user-history.md): Threads User Posts History API, api_id 15529, endpoint_id 46502, $0.03436 per successful call. https://zylalabs.com/api-marketplace/social+media+%26+networking/threads+user+posts+history+api/15529
+- [Cars.com deals](recipes/cars-com-deals.md): Cars Com Used Vehicle Listings and Deals API, api_id 15816, endpoint_id 45766 for search and 45767 for lookup, $0.026871 per successful call. https://zylalabs.com/api-marketplace/automotive+%26+vehicle+data/cars+com+used+vehicle+listings+and+deals+api/15816
+- [TikTok trending](recipes/tiktok-trending.md): TikTok Trending Videos Feed API, api_id 15737, endpoint_id 45721, $0.030419 per successful call. https://zylalabs.com/api-marketplace/social+media+%26+networking/tiktok+trending+videos+feed+api/15737
+
+## MCP server
+
+- Endpoint: https://mcp.zylalabs.com/mcp (remote Streamable HTTP)
+- Auth: OAuth sign-in or `Authorization: Bearer $ZYLA_API_KEY`; never put the key in the URL.
+- Client configs: [Claude Code](mcp/claude-code.md), [Cursor](mcp/cursor.mcp.json), [Codex](mcp/codex.config.toml), [OpenAI Agents SDK](mcp/openai_agents_sdk.py), [all MCP notes and tool arguments](mcp/README.md).
+- Flow: `search_catalog` and `get_api_info` are free; `call_api` needs Zyla Credits or an API plan and bills only successful calls.
+- Tools list on 2026-12-20: 14 tools including search_catalog, browse_catalog, list_categories, get_api_info, call_api, account_status, credits_plans, subscribe_credits, get_payment_url, register and five provider tools.
+
+## Starter SDKs
+
+- Python 3.9+ zero dependency: `python3 python/zyla_recipes.py --recipe visa-tech-jobs --dry-run`
+- TypeScript on Node 22.6+ zero dependency: `node --experimental-strip-types typescript/zyla_recipes.ts --recipe visa-tech-jobs --dry-run`
+- Both accept `--transport http|mcp`, `--param key=value` and `--output file`.
+
+## Machine-readable files
+
+- [schema/apis.json](schema/apis.json): live ids, endpoint ids, parameters, prices, trials and monthly plans snapshot.
+- [openapi/relocate-me-jobs-scraper.json](openapi/relocate-me-jobs-scraper.json): OpenAPI 3.1 for visa tech jobs.
+- [openapi/threads-user-posts-scraper.json](openapi/threads-user-posts-scraper.json): OpenAPI 3.1 for Threads history.
+- [openapi/cars-com-scraper.json](openapi/cars-com-scraper.json): OpenAPI 3.1 for Cars.com deals.
+- [openapi/tiktok-trending-videos-scraper.json](openapi/tiktok-trending-videos-scraper.json): OpenAPI 3.1 for TikTok trending.
+- [examples/mcp/search-catalog.json](examples/mcp/search-catalog.json): real search_catalog answer.
+- [examples/mcp/get-api-info.json](examples/mcp/get-api-info.json): real get_api_info answer for api_id 15880.
+- [examples/visa-tech-jobs.json](examples/visa-tech-jobs.json), [examples/threads-user-history.json](examples/threads-user-history.json), [examples/cars-com-deals.json](examples/cars-com-deals.json), [examples/tiktok-trending.json](examples/tiktok-trending.json): real JSON responses captured 2026-12-20.
+
+## Notes
+
+- Failed calls are free. Relocate Me has an 8-day trial and a Free plan of 100 requests per month; the other three APIs have 8-day, 8-day and 7-day trials with paid monthly plans.
+- New Zyla accounts can claim USD 5 of free credit at https://zylalabs.com/agents/connect once the email is verified (anti-abuse checks may deny it).
+- Threads, TikTok and Cars.com rows can contain public personal or business contact data; process them lawfully and follow source terms.

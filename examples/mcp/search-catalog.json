@@ -1,0 +1,26 @@
+{
+  "query": "threads user posts history",
+  "total": 15,
+  "apis": [
+    {
+      "id": 15529,
+      "name": "Threads User Posts History API",
+      "description": "Returns the public posts, replies or reposts of one Meta Threads account as JSON, newest first: full text, attached long text, UTC publication time, likes, replies, reposts, quotes, shares, mentions, real destination links and image or video URLs. Send one username, pick the tab, ask for up to 20 rows and cut the result with UTC date limits. No login, cookies or source key needed.",
+      "category": "Social Media & Networking",
+      "relevance_score": 0.377946,
+      "popularity": 0.067445,
+      "price_per_call_usd": 0.03436,
+      "avg_response_time_ms": 5736,
+      "endpoints_count": 1,
+      "endpoints": [
+        {
+          "id": 46502,
+          "name": "Get Threads User Posts",
+          "method": "GET"
+        }
+      ]
+    }
+  ],
+  "source": "semantic",
+  "hint": "Showing 1 of 15 results. Use browse_catalog with search=\"threads user posts history\" and page parameter to see more."
+}

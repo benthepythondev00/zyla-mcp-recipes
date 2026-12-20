@@ -1,0 +1,10 @@
+# Codex CLI and app share ~/.codex/config.toml.
+# For browser sign-in run:
+#   codex mcp add zyla --url https://mcp.zylalabs.com/mcp
+#   codex mcp login zyla
+#
+# For API key auth, paste this block instead of signing in.
+# Keep the token inline: an environment variable set in one shell is lost when the app restarts.
+[mcp_servers.zyla]
+url = "https://mcp.zylalabs.com/mcp"
+http_headers = { "Authorization" = "Bearer YOUR_ZYLA_API_KEY" }

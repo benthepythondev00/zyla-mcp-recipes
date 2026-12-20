@@ -1,0 +1,148 @@
+{
+ "openapi": "3.1.0",
+ "info": {
+  "title": "TikTok Trending Videos Feed API",
+  "description": "Returns the videos TikTok is pushing on its Explore page right now for a chosen country and category: rank, video id, direct video link, caption, publish time, duration, cover image, exact views, likes, comments, shares and saves, engagement rate, hashtags, the sound and the creator with follower count. 21 Explore categories, up to 5 countries and up to 50 videos per call, with no TikTok login or cookies. One call is one request against the plan whatever the number of videos; invalid input and empty feeds are not billed. Public content only, including public creator handles and captions.\n\nSold on Zyla API Hub: https://zylalabs.com/api-marketplace/social+media+%26+networking/tiktok+trending+videos+feed+api/15737 (plans and API key). Call it through the Zyla API Hub gateway with your Zyla API key in the Authorization header.",
+  "version": "1.0",
+  "x-zyla": {
+   "listingId": 15737,
+   "productKey": "tiktok-trending-videos-scraper",
+   "listingUrl": "https://zylalabs.com/api-marketplace/social+media+%26+networking/tiktok+trending+videos+feed+api/15737",
+   "category": "Social Media & Networking",
+   "pricePerCallUsd": 0.030419,
+   "billing": "Pay-per-successful-request: $0.030419 USD is billed for each 2xx response from this API. Failed calls are free.",
+   "avgResponseTimeMs": null,
+   "trial": true,
+   "trialDays": 7,
+   "plans": [
+    {
+     "name": "Basic",
+     "interval": "Monthly",
+     "priceUsd": 24.99,
+     "maxRequests": 2136,
+     "rateLimitPerMinute": 60
+    },
+    {
+     "name": "Pro",
+     "interval": "Monthly",
+     "priceUsd": 49.99,
+     "maxRequests": 4274,
+     "rateLimitPerMinute": 60
+    },
+    {
+     "name": "ProPlus",
+     "interval": "Monthly",
+     "priceUsd": 99.99,
+     "maxRequests": 8549,
+     "rateLimitPerMinute": 120
+    }
+   ],
+   "faqs": [
+    {
+     "question": "Which countries and categories are supported?",
+     "answer": "Any two-letter ISO 3166-1 country code such as US, GB, DE, JP or BR, up to 5 per call, and the 21 TikTok Explore categories including All, Comedy, Sports, Food and Technology, up to 5 per call."
+    },
+    {
+     "question": "What does one call return?",
+     "answer": "A JSON array with one object per trending video: rank, video id, video link, caption, publish time, language, duration, cover image, exact views, likes, comments, shares and saves, engagement rate, hashtags, sound metadata and creator follower counts."
+    },
+    {
+     "question": "How many videos can I get per call?",
+     "answer": "Up to 50 videos in one call across all requested feeds. One call counts as one request against your plan whatever the number, so ask for 50 to get the most out of a request."
+    },
+    {
+     "question": "How fresh is the data?",
+     "answer": "Live. Every call reads TikTok's Explore feed at request time and each row carries scraped_at with the UTC time of the read. A 20-video call usually answers in 2 to 8 seconds."
+    },
+    {
+     "question": "What happens when a feed has no videos?",
+     "answer": "The call answers 404 with the feeds it read and is not billed. A 400 answers missing or invalid input, for example an unknown country code or a limit above 50, and is not billed either. Upstream failures answer 502 or 504, also free."
+    },
+    {
+     "question": "Do I need a TikTok account or cookies?",
+     "answer": "No. The API reads the Explore feed that TikTok shows any visitor, without a login, an account or cookies."
+    },
+    {
+     "question": "What do the plans cost?",
+     "answer": "A 7-day free trial with 50 calls, Basic 24.99 USD for 2136 calls a month, Pro 49.99 USD for 4274 calls and ProPlus 99.99 USD for 8549 calls. One call returns up to 50 videos, so Basic yields up to 106,800 trending videos a month."
+    }
+   ]
+  }
+ },
+ "externalDocs": {
+  "description": "Zyla API Hub listing",
+  "url": "https://zylalabs.com/api-marketplace/social+media+%26+networking/tiktok+trending+videos+feed+api/15737"
+ },
+ "servers": [
+  {
+   "url": "https://zylalabs.com/api/15737/tiktok-trending-videos-feed-api"
+  }
+ ],
+ "paths": {
+  "/45721/get-trending-videos-by-country": {
+   "get": {
+    "operationId": "get-trending-videos-by-country-45721",
+    "summary": "Get Trending Videos by Country",
+    "description": "Returns a JSON array of trending TikTok Explore videos for one or more countries and categories. Each object carries rank, video id, direct video link, caption, publish time, language, duration, cover image, exact views, likes, comments, shares and saves, engagement rate, hashtags, sound metadata and creator follower counts. Up to 50 videos per call across the requested feeds; invalid input answers 400, an empty feed 404 and an upstream failure 502 or 504, none billed.",
+    "responses": {
+     "200": {
+      "description": "Successful JSON response from the Zyla API Hub endpoint."
+     },
+     "400": {
+      "description": "Invalid request parameters."
+     },
+     "401": {
+      "description": "Missing or invalid Zyla API Hub API key."
+     }
+    },
+    "parameters": [
+     {
+      "name": "country",
+      "in": "query",
+      "required": true,
+      "description": "Two-letter ISO 3166-1 country code, for example US, GB, DE, JP or BR. Up to 5 countries per call, separated by commas; each feed is read through an address in that country.",
+      "schema": {
+       "type": "string",
+       "example": "US"
+      }
+     },
+     {
+      "name": "category",
+      "in": "query",
+      "required": false,
+      "description": "TikTok Explore category, for example All, Comedy, Sports, Food or Technology. Up to 5 per call, separated by commas. Empty means All.",
+      "schema": {
+       "type": "string",
+       "example": "All"
+      }
+     },
+     {
+      "name": "maxVideos",
+      "in": "query",
+      "required": false,
+      "description": "Videos returned by this call, from 1 to 50 across all requested feeds. One call counts as one request against your plan whatever the number.",
+      "schema": {
+       "type": "number",
+       "example": "20"
+      }
+     }
+    ]
+   }
+  }
+ },
+ "components": {
+  "securitySchemes": {
+   "zylaApiKey": {
+    "type": "apiKey",
+    "in": "header",
+    "name": "Authorization",
+    "description": "Your Zyla API Hub API key, sent as: Bearer YOUR_API_KEY. Create or manage keys at https://zylalabs.com/."
+   }
+  }
+ },
+ "security": [
+  {
+   "zylaApiKey": []
+  }
+ ]
+}
